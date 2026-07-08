@@ -1,0 +1,43 @@
+using System;
+
+namespace Module3Discussion
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            // 1. Instantiating using the constructor (from the readonly file)
+            Octopus favoriteOctopus = new Octopus("Jack");
+
+            // 2. Accessing and changing a standard instance field (from the first file)
+            Console.WriteLine($"Original Age: {favoriteOctopus.Age}");
+            favoriteOctopus.Age = 12; 
+            Console.WriteLine($"New Age: {favoriteOctopus.Age}");
+
+            // 3. Accessing readonly fields
+            Console.WriteLine($"Octopus Name: {favoriteOctopus.Name}");
+            Console.WriteLine($"Number of Legs: {favoriteOctopus.Legs}");
+
+            // 4. Demonstrating Immutability (Uncommenting the line below causes a compile-time error)
+            // favoriteOctopus.Legs = 20; 
+            // favoriteOctopus.Name = "Ollie"; 
+        }
+    }
+
+    class Octopus
+    {
+        // Standard instance fields
+        private string name; // implicit private from first file
+        public int Age = 10;
+
+        // Readonly fields (Immutable after construction)
+        public readonly string Name;
+        public readonly int Legs = 8;
+
+        // Constructor allowing runtime initialization of readonly fields
+        public Octopus(string name)
+        {
+            Name = name; // Allowed here inside the constructor
+        }
+    }
+}
